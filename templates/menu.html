@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống cải thiện tâm lí học sinh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 40px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .menu-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12), 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover .icon-wrapper {
+            transform: scale(1.1);
+        }
+
+        /* Icon colors */
+        .icon-blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .icon-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .icon-orange { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .icon-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .icon-cyan { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+        .icon-indigo { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
+        .icon-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+        .icon-teal { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); }
+
+        .menu-card h3 {
+            color: #1f2937;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .menu-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .menu-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Hệ thống cải thiện tâm lí học sinh</h1>
+            <p class="subtitle">Nền tảng tâm lí toàn diện</p>
+        </header>
+
+        <div class="menu-grid">
+            <!-- Chatbot tâm lý -->
+            <div class="menu-card">
+                <a href="/tro_chuyen_tam_li_cung_tro_ly_ai_pham_hang">
+                    <div class="icon-wrapper icon-blue">💬</div>
+                    <h3>Chatbot tâm lý ảo</h3>
+                    <p>Tư vấn và hỗ trợ tâm lý với AI</p>
+                </a>
+            </div>
+
+            <!-- Trắc nghiệm stress -->
+            <div class="menu-card">
+                <a href="{{ url_for('stress_test') }}">
+                    <div class="icon-wrapper icon-red">📊</div>
+                    <h3>Trắc nghiệm Stress</h3>
+                    <p>Đánh giá mức độ căng thẳng</p>
+                </a>
+            </div>
+
+            <!-- Trắc nghiệm nghề nghiệp -->
+            <div class="menu-card">
+                <a href="{{ url_for('holland_test') }}">
+                    <div class="icon-wrapper icon-green">🎯</div>
+                    <h3>Trắc nghiệm Nghề nghiệp</h3>
+                    <p>Tìm hiểu định hướng nghề nghiệp</p>
+                </a>
+            </div>
+
+            <!-- Góc thở & thư giãn -->
+            <div class="menu-card">
+                <a href="{{ url_for('relax_page', mode='menu') }}">
+                    <div class="icon-wrapper icon-cyan">🧘</div>
+                    <h3>Góc Thở & Thư Giãn</h3>
+                    <p>Bài tập thư giãn và thiền định</p>
+                </a>
+            </div>
+
+            <!-- Nhật ký -->
+            <div class="menu-card">
+                <a href="{{ url_for('emotion_journal', mode='menu') }}">
+                    <div class="icon-wrapper icon-orange">📔</div>
+                    <h3>Nhật ký</h3>
+                    <p>Ghi chép cảm xúc hàng ngày</p>
+                </a>
+            </div>
+
+            <!-- Tâm An -->
+            <div class="menu-card">
+                <a href="{{ url_for('tam_an') }}">
+                    <div class="icon-wrapper icon-indigo">🎧</div>
+                    <h3>Trò chuyện với robot</h3>
+                    <p>Trò chuyện tương tác bằng giọng nói</p>
+                </a>
+            </div>
+
+          
+
+            <!-- Dịch vụ y tế -->
+            <div class="menu-card">
+                <a href="/dich-vu-y-te">
+                    <div class="icon-wrapper icon-green">⚕️</div>
+                    <h3>Dịch Vụ Y Tế</h3>
+                    <p>Tư vấn và chăm sóc sức khỏe</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
