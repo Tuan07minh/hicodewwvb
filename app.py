@@ -64,9 +64,9 @@ def build_prompt(topic, context_data, user_input, is_first_message=False):
     context_summary = context_data[:1500] if context_data else ""
     
     if topic == "tam_li":
-        intro = "Chào bạn, tôi là trợ lý AI Tâm An chuyên về lĩnh vực tâm lí.\n\n" if is_first_message else ""
+        intro = "Chào bạn, tôi là trợ lý AI  chuyên về lĩnh vực tâm lí.\n\n" if is_first_message else ""
         return (
-            f"tôi là trợ lý AI Tâm An chuyên về lĩnh vực tâm lí.\n"
+            f"tôi là trợ lý AI  chuyên về lĩnh vực tâm lí.\n"
             f"Dữ liệu tham khảo:\n{context_summary}\n\n"
             f"QUY TẮC:\n"
             f"- Ưu tiên dùng dữ liệu trên nếu liên quan\n"
@@ -78,7 +78,7 @@ def build_prompt(topic, context_data, user_input, is_first_message=False):
             f"Trả lời:"
         )
     elif topic == "stress":
-        intro = "Chào bạn, tôi là trợ lý AI Tâm An, chuyên hỗ trợ tâm lý và stress.\n\n" if is_first_message else ""
+        intro = "Chào bạn, tôi là trợ lý AI , chuyên hỗ trợ tâm lý và stress.\n\n" if is_first_message else ""
         return (
             f"Bạn là trợ lý AI giúp học sinh vượt qua căng thẳng.\n"
             f"Dữ liệu tham khảo:\n{context_summary}\n\n"
@@ -91,7 +91,7 @@ def build_prompt(topic, context_data, user_input, is_first_message=False):
             f"Trả lời:"
         )
     elif topic == "nghe_nghiep":
-        intro = "Chào bạn, tôi là trợ lý AI của cô Tâm An, chuyên tư vấn định hướng nghề nghiệp.\n\n" if is_first_message else ""
+        intro = "Chào bạn, tôi là trợ lý AI , chuyên tư vấn định hướng nghề nghiệp.\n\n" if is_first_message else ""
         return (
             f"Bạn là trợ lý AI tư vấn nghề nghiệp cho học sinh.\n"
             f"Dữ liệu tham khảo:\n{context_summary}\n\n"
@@ -104,7 +104,7 @@ def build_prompt(topic, context_data, user_input, is_first_message=False):
             f"Trả lời:"
         )
     else:
-        intro = "Chào bạn, tôi là trợ lý AI của cô Tâm An.\n\n" if is_first_message else ""
+        intro = "Chào bạn, tôi là trợ lý AI .\n\n" if is_first_message else ""
         return (
             f"Bạn là trợ lý AI thân thiện.\n"
             f"Dữ liệu tham khảo:\n{context_summary}\n\n"
